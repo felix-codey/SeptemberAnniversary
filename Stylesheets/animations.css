@@ -1,0 +1,899 @@
+/*
+   animations.css: keyframes, where they are applied, hover and touch effects.
+
+   Canva-style motion, built in plain CSS and a little JavaScript:
+   - Page transitions: slide, zoom, dissolve
+   - Element animations (data-anim="..."): rise, pop, wipe, fade, pan-right, pan-left, tumble
+   - Titles: letter by letter, and each letter hops when you hover it
+   - Scroll reveals (data-reveal)
+   - Interactive: tap anywhere for a burst of hearts, tap the heart for a heartbeat, mouse parallax,
+     3D tilt on cards, ripples on buttons, a heart trail behind the mouse, swipe through photos
+   - Always running: heartbeat, rippling rings, falling petals
+
+   Motion has two settings (html[data-motion]): "full", and "gentle" for people whose device asks for less motion.
+   Gentle keeps the petals and the heartbeat and drops the big movement. A button on every page switches between them.
+*/
+
+/* ── Keyframes: page transitions ───────────────────────── */
+@keyframes tInSlide {
+  from {
+    opacity: 0;
+    transform: translateX(14%);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes tOutSlide {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(-14%);
+  }
+}
+
+@keyframes tInSlideBack {
+  from {
+    opacity: 0;
+    transform: translateX(-14%);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes tOutSlideBack {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(14%);
+  }
+}
+
+@keyframes tInZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes tOutZoom {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes tInDissolve {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tOutDissolve {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+/* ── Keyframes: element animations ─────────────────────── */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+
+  62% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.4;
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+@keyframes panRight {
+  from {
+    opacity: 0;
+    transform: translateX(-48px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes panLeft {
+  from {
+    opacity: 0;
+    transform: translateX(48px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes tumble {
+  from {
+    opacity: 0;
+    transform: rotate(-24deg) scale(0.5);
+  }
+
+  60% {
+    opacity: 1;
+    transform: rotate(6deg) scale(1.06);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes charIn {
+  from {
+    opacity: 0;
+    transform: translateY(0.7em) rotate(9deg) scale(0.6);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes charHop {
+
+  0%,
+  100% {
+    transform: none;
+  }
+
+  40% {
+    transform: translateY(-0.28em) scale(1.22);
+    color: var(--rose);
+  }
+}
+
+/* ── Keyframes: always running and interactive ─────────── */
+@keyframes heartbeat {
+  0% {
+    transform: scale(1);
+  }
+
+  12% {
+    transform: scale(1.2);
+  }
+
+  24% {
+    transform: scale(0.98);
+  }
+
+  36% {
+    transform: scale(1.13);
+  }
+
+  52%,
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes thump {
+  0% {
+    transform: scale(1);
+  }
+
+  18% {
+    transform: scale(1.5);
+  }
+
+  36% {
+    transform: scale(0.94);
+  }
+
+  56% {
+    transform: scale(1.28);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.6;
+  }
+
+  70%,
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+@keyframes glowBeat {
+
+  0%,
+  52%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.94);
+  }
+
+  12% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+
+  36% {
+    opacity: 0.85;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes floatY {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--tilt, 0deg));
+  }
+
+  50% {
+    transform: translateY(-7px) rotate(var(--tilt, 0deg));
+  }
+}
+
+@keyframes twinkle {
+
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3) rotate(0deg);
+  }
+
+  50% {
+    opacity: 0.95;
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+@keyframes loveUp {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.6);
+  }
+
+  15% {
+    opacity: 0.85;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx, 0px), -90px) scale(1.1);
+  }
+}
+
+@keyframes fall {
+  0% {
+    transform: translate(0, -30px) rotate(0deg);
+    opacity: 0;
+  }
+
+  8% {
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: translate(var(--sway, 0px), 55vh) rotate(190deg);
+  }
+
+  92% {
+    opacity: 0.55;
+  }
+
+  100% {
+    transform: translate(calc(var(--sway, 0px) * -0.6), 110vh) rotate(380deg);
+    opacity: 0;
+  }
+}
+
+@keyframes burst {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.3) rotate(0deg);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--r));
+  }
+}
+
+@keyframes trail {
+  0% {
+    opacity: 0.9;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx, 0px), -34px) scale(0.3) rotate(90deg);
+  }
+}
+
+@keyframes rpl {
+  to {
+    transform: scale(16);
+    opacity: 0;
+  }
+}
+
+@keyframes crackL {
+  0% {
+    transform: none;
+  }
+
+  40%,
+  100% {
+    transform: translate(-0.9px, 0.3px) rotate(-9deg);
+  }
+}
+
+@keyframes crackR {
+  0% {
+    transform: none;
+  }
+
+  40%,
+  100% {
+    transform: translate(0.9px, 0.3px) rotate(9deg);
+  }
+}
+
+@keyframes lightboxIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ── Applying: page transitions ────────────────────────── */
+/* "backwards" fill means every animated thing rests in its normal state when it ends. */
+.screen.active {
+  animation: tInDissolve 0.6s ease backwards;
+}
+
+.screen.active.t-in-slide {
+  animation: tInSlide 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.screen.leaving.t-out-slide {
+  animation: tOutSlide 0.45s ease both;
+}
+
+.screen.active.t-in-slide-back {
+  animation: tInSlideBack 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.screen.leaving.t-out-slide-back {
+  animation: tOutSlideBack 0.45s ease both;
+}
+
+.screen.active.t-in-zoom {
+  animation: tInZoom 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.screen.leaving.t-out-zoom {
+  animation: tOutZoom 0.5s ease both;
+}
+
+.screen.active.t-in-dissolve {
+  animation: tInDissolve 0.6s ease backwards;
+}
+
+.screen.leaving.t-out-dissolve {
+  animation: tOutDissolve 0.45s ease both;
+}
+
+/* leaving this page for another one: the whole page eases out first */
+main {
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+body.page-out main {
+  opacity: 0;
+  transform: scale(1.05);
+}
+
+/* ── Applying: element animations ──────────────────────── */
+[data-anim] {
+  animation-duration: 0.8s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: backwards;
+  animation-delay: calc(var(--d, 0) * 0.1s + 0.15s);
+}
+
+[data-anim="rise"] {
+  animation-name: rise;
+}
+
+[data-anim="pop"] {
+  animation-name: pop;
+}
+
+[data-anim="fade"] {
+  animation-name: fade;
+}
+
+[data-anim="wipe"] {
+  animation-name: wipe;
+  animation-duration: 0.9s;
+}
+
+[data-anim="pan-right"] {
+  animation-name: panRight;
+}
+
+[data-anim="pan-left"] {
+  animation-name: panLeft;
+}
+
+[data-anim="tumble"] {
+  animation-name: tumble;
+  animation-duration: 1s;
+}
+
+/* titles, split into letters (or words) by Functions.js */
+.w {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.ch,
+.wd {
+  display: inline-block;
+  animation: charIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 40ms + 0.2s);
+}
+
+.ch {
+  cursor: default;
+}
+
+.ch:hover {
+  animation: charHop 0.5s ease;
+}
+
+/* scroll reveals: invisible only until scrolled to, and only when the browser can tell */
+[data-reveal] {
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal].pre {
+  opacity: 0;
+  transform: translateY(26px);
+}
+
+.tl li[data-reveal]:nth-child(odd).pre {
+  transform: translateX(-28px);
+}
+
+.tl li[data-reveal]:nth-child(even).pre {
+  transform: translateX(28px);
+}
+
+/* ── Applying: always running ──────────────────────────── */
+.petal {
+  animation: fall linear infinite;
+}
+
+.heart-art {
+  animation: heartbeat 1.4s ease-in-out infinite;
+  transform-origin: 50% 58%;
+}
+
+.heart-art.thump {
+  animation: thump 0.8s cubic-bezier(0.2, 0.8, 0.3, 1) 1;
+}
+
+.glow {
+  animation: glowBeat 1.4s ease-in-out infinite;
+}
+
+.ripple {
+  animation: ripple 1.4s ease-out infinite;
+}
+
+.ripple.r2 {
+  animation-delay: 0.22s;
+}
+
+.p-float {
+  animation: floatY 5s ease-in-out infinite;
+}
+
+.p-right .p-float {
+  animation-delay: -2.5s;
+}
+
+.sp {
+  animation: twinkle 2.8s ease-in-out infinite;
+  animation-delay: var(--t, 0s);
+}
+
+.love {
+  animation: loveUp 4.2s ease-out infinite;
+  animation-delay: var(--t, 0s);
+}
+
+.half-l {
+  animation: crackL 1.1s ease 0.5s both;
+}
+
+.half-r {
+  animation: crackR 1.1s ease 0.5s both;
+}
+
+.lightbox:not([hidden]) {
+  animation: lightboxIn 0.22s ease both;
+}
+
+.message-body.typing::after {
+  animation: blink 0.9s step-start infinite;
+}
+
+/* ── Interactive: mouse and touch ──────────────────────── */
+/* the whole scene drifts a little as the pointer moves (--mx and --my are set in Functions.js) */
+.portrait {
+  translate: calc(var(--mx, 0) * -9px) calc(var(--my, 0) * -6px);
+  transition: translate 0.35s ease-out;
+}
+
+.heart-stage {
+  translate: calc(var(--mx, 0) * 5px) calc(var(--my, 0) * 4px);
+  transition: translate 0.35s ease-out;
+}
+
+.deco-tl,
+.deco-tr {
+  translate: calc(var(--mx, 0) * 10px) calc(var(--my, 0) * 8px);
+  transition: translate 0.5s ease-out;
+}
+
+.deco-bottom {
+  translate: calc(var(--mx, 0) * -10px) calc(var(--my, 0) * -5px);
+  transition: translate 0.5s ease-out;
+}
+
+/* 3D tilt toward the pointer on cards, photo frames and gallery photos */
+.frame {
+  transition: opacity 0.25s ease;
+}
+
+[data-tilt] {
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+  transition: transform 0.16s ease-out, box-shadow 0.25s ease, background 0.2s, opacity 0.25s;
+}
+
+[data-tilt]:hover {
+  --lift: -4px;
+}
+
+.board:has(.frame[data-tilt]:hover) .frame:not(:hover) {
+  opacity: 0.72;
+}
+
+/* press ripple, trail and bursts */
+.btn,
+.menu-btn,
+.tl-item,
+.game-tab {
+  position: relative;
+  overflow: hidden;
+}
+
+.rpl {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(220, 195, 149, 0.85), rgba(220, 195, 149, 0));
+  transform: scale(0);
+  animation: rpl 0.65s ease-out forwards;
+}
+
+.fx-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fx {
+  position: absolute;
+  width: var(--s, 14px);
+  height: var(--s, 14px);
+  margin: calc(var(--s, 14px) / -2) 0 0 calc(var(--s, 14px) / -2);
+  opacity: 0;
+  animation: burst 0.95s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+
+.fx-heart {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b04558' d='M12 21C5 15.5 2 12 2 8.2 2 5.4 4.2 3.5 6.7 3.5c2 0 3.7 1.1 5.3 3.2 1.6-2.1 3.3-3.2 5.3-3.2C19.8 3.5 22 5.4 22 8.2 22 12 19 15.5 12 21z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.fx-petal {
+  height: calc(var(--s, 14px) * 1.3);
+  background: linear-gradient(135deg, #ea8e9d, #c24a62);
+  border-radius: 50% 0 50% 0;
+}
+
+.fx-spark {
+  background: var(--gold);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+.fx-trail {
+  animation-name: trail;
+  animation-duration: 0.9s;
+  animation-timing-function: ease-out;
+}
+
+/* ── Hover and interaction transitions ─────────────────── */
+.btn {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s, background 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+  opacity: 0.85;
+}
+
+.btn-accept:hover {
+  background: var(--wine-deep);
+  box-shadow: 0 10px 28px -8px rgba(107, 26, 43, 0.7);
+}
+
+.btn-decline:hover {
+  background: var(--paper);
+}
+
+.btn-primary:hover {
+  background: var(--wine-deep);
+  box-shadow: 0 6px 22px rgba(107, 26, 43, 0.35);
+}
+
+.menu-btn:hover {
+  background: var(--paper);
+  box-shadow: 0 14px 30px -16px rgba(107, 26, 43, 0.5);
+}
+
+.back-link {
+  transition: opacity 0.2s, color 0.2s;
+}
+
+.back-link:hover {
+  opacity: 0.65;
+}
+
+.frame .fill {
+  transition: background 0.25s ease;
+}
+
+.frame:not(.is-empty):hover .fill {
+  background: rgba(232, 220, 212, 0.85);
+}
+
+.frame .fill>img {
+  transition: transform 0.35s ease;
+}
+
+.frame:not(.is-empty):hover .fill>img {
+  transform: scale(1.04);
+}
+
+.tl-item {
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.tl-item:hover {
+  background: rgba(255, 250, 244, 0.85);
+  border-color: var(--gold-soft);
+}
+
+.tl-arrow {
+  transition: transform 0.2s ease;
+}
+
+.tl-item:hover .tl-arrow,
+.tl-item.active .tl-arrow {
+  transform: translate(3px, -3px);
+}
+
+.g-item:hover {
+  box-shadow: 0 16px 30px -14px rgba(107, 26, 43, 0.6);
+}
+
+.icon-btn {
+  transition: background 0.18s, transform 0.18s;
+}
+
+.icon-btn:hover {
+  background: var(--paper);
+  transform: scale(1.08);
+}
+
+.nav-btn:hover {
+  transform: translateY(-50%) scale(1.08);
+}
+
+.game-tab {
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.game-tab:hover {
+  background: rgba(241, 207, 198, 0.5);
+}
+
+.game-media>img {
+  transition: opacity 0.3s ease;
+}
+
+.game-dot {
+  transition: background 0.2s, transform 0.2s;
+}
+
+.panel-backdrop {
+  transition: opacity 0.32s ease;
+}
+
+.panel {
+  transition: transform 0.36s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.24s ease, visibility 0s linear 0.36s;
+}
+
+.panel.open {
+  transition-delay: 0s;
+}
+
+/* ── Gentle motion ─────────────────────────────────────── */
+/* For devices that ask for less movement (or when the Effects button is set to gentle).
+   Keeps the petals, the heartbeat and simple fades. Drops slides, zooms, tilting, bursts and drifting. */
+[data-motion="gentle"] [data-anim] {
+  animation-name: fade;
+  animation-duration: 0.5s;
+}
+
+[data-motion="gentle"] .ch,
+[data-motion="gentle"] .wd {
+  animation: none;
+}
+
+[data-motion="gentle"] .p-float {
+  animation: none;
+}
+
+[data-motion="gentle"] .love,
+[data-motion="gentle"] .sp,
+[data-motion="gentle"] .fx-layer {
+  display: none;
+}
+
+[data-motion="gentle"] [data-tilt] {
+  transform: none;
+}
+
+[data-motion="gentle"] .portrait,
+[data-motion="gentle"] .heart-stage,
+[data-motion="gentle"] .deco-tl,
+[data-motion="gentle"] .deco-tr,
+[data-motion="gentle"] .deco-bottom {
+  translate: none;
+}
+
+[data-motion="gentle"] main {
+  transition: none;
+}
+
+[data-motion="gentle"] [data-reveal].pre {
+  opacity: 1;
+  transform: none;
+}
