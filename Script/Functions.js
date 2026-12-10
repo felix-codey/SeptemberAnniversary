@@ -1,20 +1,10 @@
-/*
-   Functions.js: shared by Mainpage.html, Acceptpage.html and Gallery.html.
 
-   WHAT TO EDIT
-   1. ANNIVERSARY_DATE : the day your "Together for" counter starts from.
-   2. GAMES            : one object per game. imgs is the list of photos you can browse for it.
-   Memories are NOT here any more:
-   - the collage, "Our Story" and the popup come from the hidden #memories list in Acceptpage.html
-   - the "View all photos" page (Gallery.html) comes from var MEMORIES in Awards.js
-   The message text lives in Acceptpage.html, inside <span id="msgText">.
-*/
 (function () {
   'use strict';
 
   /* ══ 1. Your content ══════════════════════════════════════════════ */
 
-  var ANNIVERSARY_DATE = '2025-09-10'; // YYYY-MM-DD
+  var ANNIVERSARY_DATE = '2025-09-09'; // YYYY-MM-DD
 
   // Image paths are written from the point of view of the Index/ folder.
   var IMG = 'Images/';
